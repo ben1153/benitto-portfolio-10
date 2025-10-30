@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://kit.fontawesome.com/3ad088f8d0.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <title>Benitto A | Full Stack Developer</title>
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#internship">Internship</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+ <section class="intro">
+      <div class="text">
+        <div class="social-icon">
+        <a href="https://github.com/ben1153"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/benitto-a"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:benitto1153@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+        <h1>I'm a <span class="highlight" id="typed-text"></span></h1>
+        <p>I'm a student of KRCE , currently pursuing my B.tech in Artificial Intelligence and Data science
+        </p>
+        <div class="buttons">
+          <a href="benittoCV.pdf" download>
+    <button class="download-btn">Download CV</button>
+          </a>
+        </div>
+      </div>
+      <div class="image">
+        <img src="/Images/benitto profile (2).jpg" alt="Profile Image" />
+      </div>
+       <style>
+    .download-btn {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 24px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .download-btn:hover {
+      background-color: #45a049;
+    }
+  </style>
+
+
+<script>
+  const words = ["Freelancer", "Fullstack Developer", "Data Analyst", "Fresher"];
+  const typedText = document.getElementById("typed-text");
+  let wordIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  function typeEffect() {
+    const currentWord = words[wordIndex];
+    const visibleText = currentWord.substring(0, charIndex);
+    typedText.textContent = visibleText;
+
+    if (!isDeleting && charIndex < currentWord.length) {
+      charIndex++;
+      setTimeout(typeEffect, 50);
+    } else if (isDeleting && charIndex > 0) {
+      charIndex--;
+      setTimeout(typeEffect, 50);
+    } else {
+      isDeleting = !isDeleting;
+      if (!isDeleting) {
+        wordIndex = (wordIndex + 1) % words.length;
+      }
+      setTimeout(typeEffect, 1000);
+    }
+  }
+
+  typeEffect();
+</script>
+    </section>
+
+
+
+  <section id="about" class="section">
+    <h2 class="font-type">About Me</h2>
+    <p>
+      I'm a dedicated and detail-oriented Full Stack Developer with a passion for building scalable web applications. Proficient in Java, HTML, CSS, JavaScript, and SQL, I thrive in collaborative environments and adapt quickly to new challenges.
+    </p>
+
+<!--circle percetage-->
+  <div class="stats">
+    
+    <div class="stat"><h2><span class="counter" data-target="7.8">0</span> CGPA</h2><p>B.Tech</p><p class="edu">K.Ramakrishnan College of Enginnering</p></div>
+    
+    <div class="vertical-line"></div>
+    <div class="stat"><h2><span class="counter" data-target="69">0</span>%</h2><p> HSC</p><p>Campion Anglo Indian Hr Sec School</p></div>
+    <div class="vertical-line"></div>
+    <div class="stat"><h2><span class="counter" data-target="67.8">0</span>%</h2><p>SSLC</p><p>Campion Anglo Indian Hr Sec School</p></div>
+    
+  </div>
+  <script>
+    const counters = document.querySelectorAll(".counter");
+counters.forEach(counter => {
+  counter.innerText = "0";
+
+  const updateCounter = () => {
+    const target = +counter.getAttribute("data-target");
+    const current = +counter.innerText;
+    const increment = target / 100;
+
+    if (current < target) {
+      counter.innerText = Math.ceil(current + increment);
+      setTimeout(updateCounter, 50);
+    } else {
+      counter.innerText = target;
+    }
+  };
+
+  updateCounter();
+});
+  </script>
+
+
+
+
+
+
+
+ <script>
+    function toggleContent(button) {
+  const content = button.nextElementSibling;
+  const arrow = button.querySelector('.arrow');
+  const isVisible = content.classList.contains('show');
+
+  content.classList.toggle('show', !isVisible);
+  arrow.classList.toggle('rotate', !isVisible);
+}
+
+  </script>
+
+
+
+  </div>
+
+  </section>
+
+
+
+  <section id="skills" class="section">
+    <h2 class="font-type">Skills</h2>
+    <div class="cards-container">
+      <div class="card-align">
+      <div class="card float">
+        <button>JAVA</button>
+        <p>Skilled in backend development, multithreading, and integrating APIs for enterprise-grade solutions.</p>
+      </div>
+      <div class="card float">
+        <button>PYTHON</button>
+        <p>Comfortable with writing clean, efficient code and leveraging libraries like Pandas and NumPy.</p>
+      </div>
+      <div class="card float">
+        <button>HTML</button>
+        <p>Strong grasp of HTML for structuring web content with semantic tags and accessibility best practices.
+
+</p>
+      </div>
+      <div class="card float">
+        <button>CSS</button>
+        <p>Skilled in styling web pages with CSS, including Flexbox, Grid, and animations for modern UI design.
+
+</p>
+      </div>
+      <div class="card float">
+        <button>JAVASCRIPT</button>
+        <p>Proficient in JavaScript for dynamic client-side functionality and interactive web components.
+
+</p>
+      </div>
+       <div class="card float">
+        
+        <button>MySQL</button>
+        <p>Experienced in designing and managing relational databases using MySQL.
+
+</p>
+      </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="certifications">
+
+    <h2 class="font-type1">Certifications</h2>
+
+ <section id="certifications" class="section-C">
+  <div class="grids">
+    <div class="card">
+      <h3>AR/VR Game Development Using UNITY</h3>
+      <img class="fullscreenImage" src="/Images/certificate 1.jpg" alt="Certificate">
+      <p>click to view certificate</p>
+    </div>
+
+    <div class="card">
+      <h3>NPTEL</h3>
+      <p>Introduction to Internet of Things</p>
+      <img class="fullscreenImage" src="/Images/nptel.jpg" alt="Certificate">
+      <p>click to view certificate</p>
+    </div>
+
+    <div class="card">
+      <h3>Amazon Web Service</h3>
+      <p>Cloud Technical Essentials</p>
+      <img class="fullscreenImage" src="/Images/aws certificate.jpg" alt="Certificate">
+      <p>click to view certificate</p>
+    </div>
+
+    <div class="card">
+      <h3>Google</h3>
+      <p>Foundations of UX Design</p>
+      <img class="fullscreenImage" src="/Images/novitech.png" alt="Certificate">
+      <p>click to view certificate</p>
+    </div>
+
+    <div class="card">
+      <h3>Microsoft</h3>
+      <p>AI Fundamentals</p>
+      <img class="fullscreenImage" src="/Images/mangaDB.png" alt="Certificate">
+      <p>click to view certificate</p>
+    </div>
+  </div>
+</section>
+<!-- script for image showing -->
+<script>
+  const images = document.querySelectorAll('.fullscreenImage');
+
+  images.forEach(img => {
+    img.addEventListener('click', () => {
+      if (document.fullscreenEnabled) {
+        if (img.requestFullscreen) {
+          img.requestFullscreen();
+        } else if (img.webkitRequestFullscreen) {
+          img.webkitRequestFullscreen(); // Safari
+        } else if (img.msRequestFullscreen) {
+          img.msRequestFullscreen(); // IE11
+        }
+      } else {
+        console.log("Fullscreen not supported");
+      }
+    });
+  });
+</script>
+
+
+
+
+  <section id="internship" class="section-C">
+    <h2 class="font-type1">Internship Experience</h2>
+    <div class="card">
+      <h3>Machine Learning Intern – Cognizify</h3>
+      <p>Developed a Heart Disease Prediction model using Python and ML algorithms.</p>
+      <button onclick="window.open('heart_disease_project.pdf')">View Project</button>
+    </div>
+  </section>
+</div>
+</section>
+
+  <section id="contact" class="section">
+    <h2 class="font-type">Let's Connect</h2>
+    <div class="social-icon">
+        <a href="https://github.com/ben1153"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/benitto-a"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:benitto1153@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    <form>
+      <h1>Your Suggestions</h1>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <footer>
+    <p>Connect with me on <a href="https://www.linkedin.com/in/benitto-a">LinkedIn</a> | <a href="https://github.com/ben1153">GitHub</a></p>
+    <p>&copy; 2025 Benitto. All Rights Reserved.</p>
+  </footer>
+  </section>
+  <script src="script.js"></script>
+
+
+</body>
+</html>
